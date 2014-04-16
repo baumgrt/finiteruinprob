@@ -35,7 +35,7 @@ rriskproc(m = 1000L, window = c(0, 1), num = 1L,
 }
 
 \value{
-    A \link[stats:ts]{time-series object} containing the simulated sample path(s).
+    A \link[=ts]{time-series object}/\link[stats:ts]{time-series object} containing the simulated sample path(s).
 }
 
 \references{
