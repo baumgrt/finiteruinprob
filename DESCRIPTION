@@ -13,3 +13,4 @@ Description: In the Cramér–Lundberg risk process perturbed by a Wiener proces
     simulation of a dual process.  This last method is not very accurate and
     only given here for completeness.
 License: AGPL-2.0
+Imports: sdprisk
