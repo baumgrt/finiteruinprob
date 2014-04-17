@@ -1,4 +1,6 @@
 import(stats)
+import(numDeriv)
+import(rootSolve)
 import(sdprisk)
 
 exportPattern("^[[:alpha:]]+")

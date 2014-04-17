@@ -4,13 +4,13 @@
 \title{Simulation of a risk process that is perturbed by a Wiener process}
 
 \description{
-This function simulates paths of a compound Poisson risk process that is
-perturbed by a Wiener process.  Multiple paths can be simulated
-simultaneously.
+    This function simulates paths of a compound Poisson risk process that is
+    perturbed by a Wiener process.  Multiple paths can be simulated
+    simultaneously.
 }
 
 \usage{
-rriskproc(m = 1000L, window = c(0, 1), num = 1L,
+rriskproc(m = 1001, window = c(0, 1), num = 1,
           sigma = 1, freq = 1, drift = 0, jumpdist, ...)
 }
 
@@ -22,52 +22,69 @@ rriskproc(m = 1000L, window = c(0, 1), num = 1L,
   \item{freq}{Frequency of the claims}
   \item{drift}{Drift (premium intensity) of the process}
   \item{jumpdist}{A function that returns realizations of the claim
-      distribution, e. g. \code{\link[stats]{rexp}}}
+      distribution}
   \item{\dots}{Additional arguments for \code{jumpdist}}
 }
 
 \details{
-    It is assumed that the function specified for \code{jumpdist} behaves
-    similarly to \code{\link[stats]{rexp}}.  The first of its arguments
-    determines the number of simulated random variables that are returned and
-    hence it is expected that the return value is a numeric vector of this
-    length.
+    Possible choices for \code{jumpdist} include \code{\link[stats]{rexp}},
+    \code{\link[stats]{rgamma}} and \code{\link[stats]{rlnorm}}.
+
+    It is assumed that the function specified for \code{jumpdist} interprets
+    its first argument as the vector length of its return value, i. e. the
+    number of simultaneously generated random variables.
+
+    The path realizations of the Wiener process are generated using the
+    circulant embedding method (see references).
 }
 
 \value{
-    A \link[=ts]{time-series object}/\link[stats:ts]{time-series object} containing the simulated sample path(s).
+    A \link[=ts]{time-series object}/\link[stats:ts]{time-series object}
+    containing the simulated sample path(s).
 }
 
 \references{
-%% ~put references to the literature/web site here ~
+Dietrich, C. and Newsam, G. (1997) \emph{Fast and Exact Simulation of
+    Stationary Gaussian Processes through Circulant Embedding of the
+    Covariance Matrix}.  SIAM Journal on Scientific Computing \bold{18}(4),
+    pp. 1088\if{latex}{-}-1107
 }
 
-\author{
+%\author{
 %%  ~~who you are~~
-}
+%}
 
-\note{
+%\note{
 %%  ~~further notes~~
-}
-
-%% ~Make other sections like Warning with \section{Warning }{....} ~
+%}
 
 \seealso{
 \code{\link[sdprisk]{rhypoexp}}
 }
 
 \examples{
+    require(sdprisk)
+
     rriskproc(m        = 1001,
               window   = c(0, 5),
               num      = 1,
               sigma    = sqrt(0.4),
               freq     = 1,
               drift    = 2,
-              jumpdist = sdprisk::rhypoexp,
+              jumpdist = rhypoexp,
               rate     = c(1, 10))
+
+    # The same can be achieved using
+    #   jumpdist = function(n) rexp(n, 1) + rexp(n, 10)
+
+    rriskproc(window = c(0, 10),
+              jumpdist = function(n) {
+                  rexp(n, 1) + rexp(n, 10)
+              })
+
 }
 
-% Add one or more standard keywords, see file 'KEYWORDS' in the
-% R documentation directory.
-\keyword{ ~kwd1 }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
+\keyword{ts}
+\keyword{datagen}
+\keyword{distribution}
+\keyword{models}

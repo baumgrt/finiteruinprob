@@ -1,4 +1,4 @@
-rriskproc <- function(m      = 1000L,
+rriskproc <- function(m      = 1001L,
                       window = c(0.0, 1.0),
                       num    = 1L,
                       sigma  = 1.0,
