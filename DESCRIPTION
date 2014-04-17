@@ -12,6 +12,6 @@ Description: In the Cramér–Lundberg risk process perturbed by a Wiener
     variants are provided), the second one uses importance sampling and
     the third one is based on the simulation of a dual process.  This last
     method is not very accurate and only given here for completeness.
-License: AGPL-2.0
+License: AGPL-3
 Imports: sdprisk
 Encoding: UTF-8

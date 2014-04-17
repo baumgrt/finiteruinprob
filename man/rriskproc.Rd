@@ -63,7 +63,7 @@ rriskproc(m = 1000L, window = c(0, 1), num = 1L,
               sigma    = sqrt(0.4),
               freq     = 1,
               drift    = 2,
-              jumpdist = rhypoexp,
+              jumpdist = sdprisk::rhypoexp,
               rate     = c(1, 10))
 }
 
