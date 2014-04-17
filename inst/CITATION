@@ -1,4 +1,4 @@
-citEntry(header      = paste('To cite package', sQuote('sdprisk'), 'in publications use:'),
+citEntry(header      = paste('To cite package', sQuote('finiteruinprob'), 'in publications use:'),
          entry       = 'Article',
          title       = 'Saddlepoint approximations to the probability of ruin in finite time for the compound Poisson risk process perturbed by diffusion',
          author      = personList(person('Riccardo', 'Gatto'),
@@ -8,7 +8,7 @@ citEntry(header      = paste('To cite package', sQuote('sdprisk'), 'in publicati
          number      = NA_integer_,
          year        = 2014L,
          pages       = NA_character_,
-         textVersion = 'Gatto, R. and Baumgartner, B. (to appear)  Saddlepoint approximations
+         textVersion = 'Gatto, R. and Baumgartner, B. (2014)  Saddlepoint approximations
                         to the probability of ruin in finite time for the compound Poisson
                         risk process perturbed by diffusion.  Methodology and Computing in
                         Applied Probability TBA(TBA), pp. 1-19.')
