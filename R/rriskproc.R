@@ -72,6 +72,9 @@ rriskproc <- function(m      = 1001L,
                                nrow = nclaims,
                                ncol = num), 2L, cumsum)
 
+    # TODO: Empty list elements of myarrivals are currently dropped.
+    #       This is undesired and leads to an error.
+
     myarrivals <- lapply(
         ## Make it a list
         unname(as.list(as.data.frame(myarrivals))),
