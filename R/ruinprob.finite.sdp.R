@@ -13,8 +13,8 @@ ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, en
     }
 
 
-    ## If the function passed as mgf argument has already a difforder argument,
-    ## assume the user did not do this by mistake!
+    ## If the function passed as mgf argument has already a 'difforder'
+    ## argument, assume the user did not do this by mistake!
     if ('difforder' %in% names(formals(mgf))) {
         MX <- mgf
     } else {
@@ -50,7 +50,8 @@ ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, en
                         drop(diag(rootSolve::gradient(mgf.d1, x, centered = TRUE)))
                     }
                 }
-            ## If none of those packages are available, tell the user he is an ass-hat.
+            ## If none of those packages are available, tell the user he is an
+            ## ass-hat.
             } else {
                 stop("mgf.d1 and mgf.d2 not specified and neither 'numDeriv' nor 'rootSolve' are installed.")
             }
@@ -75,7 +76,8 @@ ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, en
     eps   <- 0.0001
 
 
-    ## CGF of the aggregate loss process at time 1 (and its first two derivatives).
+    ## CGF of the aggregate loss process at time 1 (and its first two
+    ## derivatives).
     k <- function(x, difforder = 0L) {
         is.na(x) <- vapply(x > endpoint, isTRUE, logical(1L))
 
@@ -182,9 +184,9 @@ ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, en
     ## component) and the initial reserve (second component), shifted by 1 unit
     ## in the second component and transformed in the first component.
     K.tilde <- function(x) {
+        ## Are both arguments zero?
         # check <- c(isTRUE(all.equal(x[1L], 0.0)), isTRUE(all.equal(x[2L], 0.0)))
         check <- vapply(Map(all.equal, x, c(0.0, 0.0)), isTRUE, logical(1L))
-        ## Are both arguments zero?
         if (all(check)) {
             res <- -0.5 * k(0.0, 2L) / k(0.0, 1L)
         } else {
@@ -298,4 +300,4 @@ ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, en
     }
 }
 
-### vim: tw=80 spell spelllang=en_gb
+### vim: tw=78 spell spelllang=en_gb

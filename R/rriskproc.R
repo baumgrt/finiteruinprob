@@ -22,19 +22,17 @@ rriskproc <- function(m      = 1001L,
     ## BROWNIAN MOTION
     ## ===============
     ##
-    ## Since this method generates two independent Brownian motions
-    ## simultaneously (more generally: an even number of them), calculate how
-    ## many pairs are needed.
-    ##
-    # bmnum <- as.integer(ceiling(num / 2.0))
-    # bmnum <- as.integer(num / 2L) + 1L
+    ## Since this method generates two (more generally: an even number) of
+    ## independent Brownian motions simultaneously, calculate how many pairs
+    ## are needed.
     bmnum <- num %/% 2L + 1L
 
     ## Simulate multiple Brownian motions with volatility sigma using the
     ## circulant embedding method as provided by
-    ##     Dietrich and Newsam (1997).  Fast and exact simulation of stationary
-    ##     Gaussian processes through circulant embedding of the covariance
-    ##     matrix.  SIAM Journal of Scientific Computing, 18(4), pp. NA--NA.
+    ##     Dietrich and Newsam (1997).  Fast and exact simulation of
+    ##     stationary Gaussian processes through circulant embedding of the
+    ##     covariance matrix.  SIAM Journal of Scientific Computing, 18(4),
+    ##     pp. 1088--1107.
     ##
     # k1       <- exp(-.time)
     # eigenval <- Re(fft(c(k1, k1[(m - 1L):2L])))
@@ -53,8 +51,8 @@ rriskproc <- function(m      = 1001L,
                         STATS  = sqrt(Re(fft(exp(-.time)[c(1L:m, (m - 1L):2L)])) / m2),
                         FUN    = '*'))
 
-    ## Subtract the first value of each process (corresponding to time 0)
-    ## such that all of the processes start at the origin.
+    ## Subtract the first value of each process (corresponding to time 0) such
+    ## that all of the processes start at the origin.
     mybm <- sweep(x      = mybm[1L:m, , drop = FALSE],
                   MARGIN = 2L,
                   STATS  =  mybm[1L, , drop = FALSE],
@@ -64,9 +62,10 @@ rriskproc <- function(m      = 1001L,
     ## AGGREGATE LOSS PROCESS
     ## ======================
     ##
-    ## Use the expected number of claims in the observed time window as initial
-    ## guess for the number of claims to be generated (and add 20 percent to err
-    ## on the safe side).  Then generate that many random claim arrival times.
+    ## Use the expected number of claims in the observed time window as
+    ## initial guess for the number of claims to be generated (and add 20
+    ## percent to err on the safe side).  Then generate that many random claim
+    ## arrival times.
     nclaims    <- as.integer(freq * diff(timerange) * 1.2)
     myarrivals <- apply(matrix(data = rexp(nclaims * num, freq),
                                nrow = nclaims,
@@ -92,19 +91,20 @@ rriskproc <- function(m      = 1001L,
                 }
             }
             .ind <- which(timerange[1L] <= .arrivals & .arrivals <= timerange[2L])
-            ## Round the claim arrival times such that they lie on the same grid
-            ## as the Brownian motion.
+            ## Round the claim arrival times such that they lie on the same
+            ## grid as the Brownian motion.
             return(round(.frequency * .arrivals[.ind]) / .frequency)
         }
     )
 
-    ## Generate the cumulated claim amounts corresponding to those claim arrival
-    ## times.
+    ## Generate the cumulated claim amounts corresponding to those claim
+    ## arrival times.
     myclaims <- lapply(vapply(myarrivals, length, integer(1L)),
                        function(n) c(0.0, cumsum(jumpdist(n, ...))))
 
-    ## Return the value of the aggregate claim amount process at the grid points
-    ## by using a step function with steps at the gridified claim arrival times.
+    ## Return the value of the aggregate claim amount process at the grid
+    ## points by using a step function with steps at the gridified claim
+    ## arrival times.
     claimproc <- vapply(seq_len(num),
                         function(.ind) {
                             approx(x      = c(0.0, myarrivals[[.ind]]),

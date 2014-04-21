@@ -1,14 +1,17 @@
-ruinprob.finite.dsim <- function(x, Z) {
-    res <- sweep(apply(rowMeans(outer(X   = x,
-                                      Y   = apply(Z, 2L, cummax) - Z,
-                                      FUN = '<='),
-                                na.rm = TRUE,
-                                dims  = 2L),
-                       MARGIN = 1L,
-                       FUN    = cumsum),
-                 MARGIN = 1L,
-                 STATS  = time(Z),
-                 FUN    = '/') * deltat(Z)
-    dimnames(res) <- list(time(Z), x)
-    return(res)
+ruinprob.finite.dsim <- function(Z) {
+    Y <- apply(Z, 2L, cummax) - Z
+
+    function(x) {
+        structure(sweep(apply(rowMeans(outer(X   = x,
+                                             Y   = Y,
+                                             FUN = '<='),
+                                       na.rm = TRUE,
+                                       dims  = 2L),
+                              MARGIN = 1L,
+                              FUN    = cumsum),
+                        MARGIN = 1L,
+                        STATS  = time(Z),
+                        FUN    = '/') * deltat(Z),
+                  dimnames = list(time(Y), x))
+    }
 }

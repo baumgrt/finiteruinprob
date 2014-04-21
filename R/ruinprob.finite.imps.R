@@ -1,7 +1,7 @@
 # TODO:
 #  (a) Merge the auxiliary functions into the main function.
-#  (b) Keep the auxiliary functions, but don't export them (no user-visibility, only
-#      accessible through :::)
+#  (b) Keep the auxiliary functions, but don't export them (no
+#      user-visibility, only accessible through :::)
 
 
 ## Model parameters under the exponentially tilted measure (with tilting
