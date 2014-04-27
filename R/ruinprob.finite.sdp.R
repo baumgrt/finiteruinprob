@@ -12,7 +12,6 @@ ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, en
                 endpoint, ' as a substitute.')
     }
 
-
     ## If the function passed as mgf argument has already a 'difforder'
     ## argument, assume the user did not do this by mistake!
     if ('difforder' %in% names(formals(mgf))) {
@@ -22,38 +21,17 @@ ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, en
         ## derivative is only available if the first-order one is too.
         whichmissing <- c(missing(mgf.d1), missing(mgf.d2))
         if (any(whichmissing)) {
-            ## Try using package 'numDeriv' if possible.
-            if (require('numDeriv')) {
-                if (whichmissing[1L]) {
-                    mgf.d1 <- function(x) {
-                        drop(diag(numDeriv::grad(mgf, x)))
-                    }
-                    mgf.d2 <- function(x) {
-                        drop(diag(numDeriv::hessian(mgf, x)))
-                    }
-                } else if (whichmissing[2L]) {
-                    mgf.d2 <- function(x) {
-                        drop(diag(numDeriv::grad(mgf.d1, x)))
-                    }
+            if (whichmissing[1L]) {
+                mgf.d1 <- function(x) {
+                    drop(diag(numDeriv::grad(mgf, x)))
                 }
-            ## If package 'numDeriv' is unavailable, try 'rootSolve'.
-            } else if (require('rootSolve')) {
-                if (whichmissing[1L]) {
-                    mgf.d1 <- function(x) {
-                        drop(diag(rootSolve::gradient(mgf, x, centered = TRUE)))
-                    }
-                    mgf.d2 <- function(x) {
-                        drop(diag(rootSolve::hessian(mgf, x, centered = TRUE)))
-                    }
-                } else if (whichmissing[2L]) {
-                    mgf.d2 <- function(x) {
-                        drop(diag(rootSolve::gradient(mgf.d1, x, centered = TRUE)))
-                    }
+                mgf.d2 <- function(x) {
+                    drop(diag(numDeriv::hessian(mgf, x)))
                 }
-            ## If none of those packages are available, tell the user he is an
-            ## ass-hat.
-            } else {
-                stop("mgf.d1 and mgf.d2 not specified and neither 'numDeriv' nor 'rootSolve' are installed.")
+            } else if (whichmissing[2L]) {
+                mgf.d2 <- function(x) {
+                    drop(diag(numDeriv::grad(mgf.d1, x)))
+                }
             }
         }
 
