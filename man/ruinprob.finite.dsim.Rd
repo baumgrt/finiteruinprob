@@ -2,19 +2,16 @@
 \alias{ruinprob.finite.dsim}
 %- Also NEED an '\alias' for EACH other topic documented here.
 \title{
-%%  ~~function to do ... ~~
+foobar
 }
 \description{
 %%  ~~ A concise (1-5 lines) description of what the function does. ~~
 }
 \usage{
-ruinprob.finite.dsim(x, Z)
+ruinprob.finite.dsim(Z)
 }
 %- maybe also 'usage' for other objects documented here.
 \arguments{
-  \item{x}{
-%%     ~~Describe \code{x} here~~
-}
   \item{Z}{
 %%     ~~Describe \code{Z} here~~
 }

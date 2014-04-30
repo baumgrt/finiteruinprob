@@ -1,6 +1,10 @@
 import(stats)
 import(numDeriv)
-import(rootSolve)
 import(sdprisk)
 
-exportPattern("^[[:alpha:]]+")
+export(rriskproc)
+export(ruinprob.finite.dsim)
+export(ruinprob.finite.imps)
+export(ruinprob.finite.sdp)
+
+#exportPattern("^[[:alpha:]]+")
