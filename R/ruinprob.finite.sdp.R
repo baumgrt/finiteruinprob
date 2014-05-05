@@ -1,4 +1,4 @@
-ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, endpoint, hypoexp, verbose = FALSE) {
+ruinprob.finite.sdp <- function(mgf, mgf.d1, mgf.d2, premium, freq, variance, endpoint, verbose = FALSE) {
 
     ## If the right boundary point of the domain of k is not supplied, take
     ## a wild guess (assume some large value such that no parts of the actual

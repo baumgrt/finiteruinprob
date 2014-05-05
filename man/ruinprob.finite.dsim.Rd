@@ -1,24 +1,23 @@
 \name{ruinprob.finite.dsim}
 \alias{ruinprob.finite.dsim}
-%- Also NEED an '\alias' for EACH other topic documented here.
-\title{
-foobar
-}
+
+\title{Computation of the probability of ruin within a finite time horizon using a dual process}
+
 \description{
-%%  ~~ A concise (1-5 lines) description of what the function does. ~~
 }
+
 \usage{
 ruinprob.finite.dsim(Z)
 }
-%- maybe also 'usage' for other objects documented here.
+
+
 \arguments{
-  \item{Z}{
-%%     ~~Describe \code{Z} here~~
+  \item{Z}{}
 }
-}
+
 \details{
-%%  ~~ If necessary, more details than the description above ~~
 }
+
 \value{
 %%  ~Describe the value returned
 %%  If it is a LIST, use
@@ -26,38 +25,24 @@ ruinprob.finite.dsim(Z)
 %%  \item{comp2 }{Description of 'comp2'}
 %% ...
 }
+
 \references{
-%% ~put references to the literature/web site here ~
-}
-\author{
-%%  ~~who you are~~
-}
-\note{
-%%  ~~further notes~~
+Gatto, R. and Baumgartner, B. (to appear, in revision)  \emph{Saddlepoint
+    approximations to the probability of ruin in finite time for the compound
+    Poisson risk process perturbed by diffusion}. Methodology and Computing in
+    Applied Probability \bold{TBA}(TBA), pp. 1--19.
 }
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
+\author{
+}
+
+\note{
+}
 
 \seealso{
-%% ~~objects to See Also as \code{\link{help}}, ~~~
 }
-\examples{
-##---- Should be DIRECTLY executable !! ----
-##-- ==>  Define data, use random,
-##--	or do  help(data=index)  for the standard data sets.
 
-## The function is currently defined as
-function (x, Z) 
-{
-    res <- sweep(apply(rowMeans(outer(X = x, Y = apply(Z, 2L, 
-        cummax) - Z, FUN = "<="), na.rm = TRUE, dims = 2L), MARGIN = 1L, 
-        FUN = cumsum), MARGIN = 1L, STATS = time(Z), FUN = "/") * 
-        deltat(Z)
-    dimnames(res) <- list(time(Z), x)
-    return(res)
-  }
+\examples{
 }
-% Add one or more standard keywords, see file 'KEYWORDS' in the
-% R documentation directory.
-\keyword{ ~kwd1 }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
+
+%\keyword{ ~kwd1 }

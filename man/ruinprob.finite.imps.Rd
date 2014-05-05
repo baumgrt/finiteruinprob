@@ -1,19 +1,19 @@
 \name{ruinprob.finite.imps}
 \alias{ruinprob.finite.imps}
-%- Also NEED an '\alias' for EACH other topic documented here.
-\title{
-%%  ~~function to do ... ~~
-}
+
+\title{Approximation of the probability of ruin within a finite time horizon using importance sampling}
+
 \description{
-%%  ~~ A concise (1-5 lines) description of what the function does. ~~
 }
+
 \usage{
 ruinprob.finite.imps()
 }
-%- maybe also 'usage' for other objects documented here.
+
+
 \details{
-%%  ~~ If necessary, more details than the description above ~~
 }
+
 \value{
 %%  ~Describe the value returned
 %%  If it is a LIST, use
@@ -21,12 +21,18 @@ ruinprob.finite.imps()
 %%  \item{comp2 }{Description of 'comp2'}
 %% ...
 }
+
 \references{
-%% ~put references to the literature/web site here ~
+Gatto, R. and Baumgartner, B. (to appear, in revision)  \emph{Saddlepoint
+    approximations to the probability of ruin in finite time for the compound
+    Poisson risk process perturbed by diffusion}. Methodology and Computing in
+    Applied Probability \bold{TBA}(TBA), pp. 1--19.
 }
+
 \author{
 %%  ~~who you are~~
 }
+
 \note{
 %%  ~~further notes~~
 }
@@ -37,15 +43,6 @@ ruinprob.finite.imps()
 %% ~~objects to See Also as \code{\link{help}}, ~~~
 }
 \examples{
-##---- Should be DIRECTLY executable !! ----
-##-- ==>  Define data, use random,
-##--	or do  help(data=index)  for the standard data sets.
-
-## The function is currently defined as
-function () 
-{
-    invisible(NULL)
-  }
 }
 % Add one or more standard keywords, see file 'KEYWORDS' in the
 % R documentation directory.
