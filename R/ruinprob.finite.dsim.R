@@ -1,4 +1,6 @@
 ruinprob.finite.dsim <- function(Z) {
+    stopifnot(is(Z, 'mts'))
+
     Y <- apply(Z, 2L, cummax) - Z
 
     function(x) {
