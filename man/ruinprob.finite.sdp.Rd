@@ -4,6 +4,9 @@
 \title{Approximation of the probability of ruin within a finite time horizon using saddlepoint methods}
 
 \description{
+    This function calculates an approximation to the probability of ruin within a finite time
+    horizon for a compound Poisson risk process that is perturbed by a Wiener process.  The
+    approximation makes use of saddlepoint methods.
 }
 
 \usage{
@@ -47,10 +50,10 @@ Gatto, R. and Baumgartner, B. (2013, to appear)  \emph{Saddlepoint
     Applied Probability \bold{TBA}(TBA), pp. 1--19.
 }
 
-\note{
-}
+%\note{
+%}
 
-\examples{
-}
+%\examples{
+%}
 
 %\keyword{ ~kwd1 }

@@ -4,22 +4,22 @@
 \title{Approximation of the probability of ruin within a finite time horizon using importance sampling}
 
 \description{
+    This function calculates an approximation to the probability of ruin within a finite time
+    horizon for a compound Poisson risk process that is perturbed by a Wiener process.  The
+    approximation is based on importance sampling.
 }
 
 \usage{
-ruinprob.finite.imps()
+    ruinprob.finite.imps()
 }
 
 
-\details{
-}
+%\details{
+%}
 
 \value{
-%%  ~Describe the value returned
-%%  If it is a LIST, use
-%%  \item{comp1 }{Description of 'comp1'}
-%%  \item{comp2 }{Description of 'comp2'}
-%% ...
+    This function is not yet fully implemented.  At the moment it invisibly returns
+    \code{NULL}.
 }
 
 \references{
@@ -29,22 +29,17 @@ Gatto, R. and Baumgartner, B. (to appear, in revision)  \emph{Saddlepoint
     Applied Probability \bold{TBA}(TBA), pp. 1--19.
 }
 
-\author{
-%%  ~~who you are~~
-}
-
-\note{
+%\note{
 %%  ~~further notes~~
-}
+%}
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
-
-\seealso{
+%\seealso{
 %% ~~objects to See Also as \code{\link{help}}, ~~~
-}
-\examples{
-}
+%}
+
+%\examples{
+%}
+
 % Add one or more standard keywords, see file 'KEYWORDS' in the
 % R documentation directory.
-\keyword{ ~kwd1 }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
+%\keyword{ ~kwd1 }

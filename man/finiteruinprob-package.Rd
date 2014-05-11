@@ -18,16 +18,8 @@ simulation of a dual process.  This last method is not very accurate and only
 given here for completeness.
 }
 
-\details{
-\tabular{ll}{\cr
-Package: \tab finiteruinprob\cr
-Type:    \tab Package\cr
-Version: \tab 0.1\cr
-Date:    \tab 2014-04-11\cr
-License: \tab AGPL-2.0\cr
-}
-~~ An overview of how to use the package, including the most important functions ~~
-}
+%\details{
+%}
 
 \author{Benjamin Baumgartner <benjamin@baumgrt.com>}
 
@@ -38,18 +30,6 @@ Gatto, R. and Baumgartner, B. (to appear, in revision)  \emph{Saddlepoint
     Applied Probability \bold{TBA}(TBA), pp. 1--19.
 }
 
-%~~ Optionally other standard keywords, one per line, from file KEYWORDS in
-%the R documentation directory ~~
-%
-\keyword{ package }
-
-\seealso{
-~~ Optional links to other man pages, e.g. ~~
-~~ \code{\link[<pkg>:<pkg>-package]{<pkg>}} ~~
-}
-
-%\examples{
-%~~ simple examples of the most important functions ~~
-%}
+%\keyword{ package }
 
 % vim: tw=78

@@ -4,6 +4,9 @@
 \title{Computation of the probability of ruin within a finite time horizon using a dual process}
 
 \description{
+    This function calculates an approximation to the probability of ruin within a finite time
+    horizon for a compound Poisson risk process that is perturbed by a Wiener process.  The
+    approximation is based on a dual process to the risk process.
 }
 
 \usage{ruinprob.finite.dsim(Z)}
@@ -20,11 +23,9 @@
 }
 
 \value{
-%%  ~Describe the value returned
-%%  If it is a LIST, use
-%%  \item{comp1 }{Description of 'comp1'}
-%%  \item{comp2 }{Description of 'comp2'}
-%% ...
+    A function taking one numeric argument, the initial capital.  This function returns the
+    approximation for the specified initial reserve and for all values of the time horizon
+    that are sampling points of \code{Z}.
 }
 
 \references{
@@ -34,16 +35,7 @@ Gatto, R. and Baumgartner, B. (to appear, in revision)  \emph{Saddlepoint
     Applied Probability \bold{TBA}(TBA), pp. 1--19.
 }
 
-\author{
-}
-
-\note{
-}
-
-\seealso{
-}
-
-\examples{
-}
+%\examples{
+%}
 
 %\keyword{ ~kwd1 }

@@ -6,5 +6,3 @@ export(rriskproc)
 export(ruinprob.finite.dsim)
 export(ruinprob.finite.imps)
 export(ruinprob.finite.sdp)
-
-#exportPattern("^[[:alpha:]]+")
