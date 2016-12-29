@@ -6,7 +6,7 @@
 
 \docType{package}
 
-\title{Computation of the probability of ruin within a finite time horizon}
+\title{Computation of the Probability of Ruin Within a Finite Time Horizon}
 
 \description{
 In the \enc{Cramér}{Cramer}--Lundberg risk process perturbed by a Wiener

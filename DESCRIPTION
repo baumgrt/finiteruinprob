@@ -1,6 +1,6 @@
 Package: finiteruinprob
 Type: Package
-Title: Computation of the probability of ruin within a finite time horizon
+Title: Computation of the Probability of Ruin Within a Finite Time Horizon
 Version: 0.5
 Date: 2016-12-29
 Authors@R: c(person(given  = 'Benjamin',
@@ -20,5 +20,5 @@ Description: In the Cramér–Lundberg risk process perturbed by a Wiener
     the third one is based on the simulation of a dual process.  This last
     method is not very accurate and only given here for completeness.
 License: AGPL-3
-Imports: sdprisk, numDeriv
+Imports: sdprisk, numDeriv, utils, methods
 Encoding: UTF-8
