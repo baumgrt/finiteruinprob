@@ -1,4 +1,4 @@
-%\VignetteIndexEntry{Complement to Gatto R.\ and Baumgartner, B. (2016)}
+%\VignetteIndexEntry{Complement to Gatto, R. and Baumgartner, B. (2016)}
 \documentclass{article}
 
 \usepackage[paper=a4paper]{geometry}
@@ -42,7 +42,7 @@
 
 This document serves as a complement to
 \begin{quote}
-    [GB]\quad Gatto R.\ and Baumgartner, B. (2016).
+    [GB]\quad Gatto, R.\ and Baumgartner, B.\ (2016).
     ``Saddlepoint approximations to the probability of ruin in finite time for the
     compound Poisson risk process perturbed by diffusion''.
     \emph{Methodology and Computing in Applied Probability} \textbf{18}(1), pp.\ 217--235.
