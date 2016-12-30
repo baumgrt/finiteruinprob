@@ -1,4 +1,5 @@
-\documentclass[final]{article}
+%\VignetteIndexEntry{Complement to the Article}
+\documentclass{article}
 
 \usepackage[paper=a4paper]{geometry}
 \usepackage[T1]{fontenc}
@@ -48,7 +49,7 @@ This document serves as a complement to
     [GB]\quad Gatto R.\ and Baumgartner, B. (2016).
     ``Saddlepoint approximations to the probability of ruin in finite time for the
     compound Poisson risk process perturbed by diffusion''.
-    \emph{Methodology and Computing in Applied Probability} \textbf{18(1), pp.\ 217--235.
+    \emph{Methodology and Computing in Applied Probability} \textbf{18}(1), pp.\ 217--235.
 \end{quote}
 
 The joint or double Laplace transform of the time of ruin $T$ and the initial capital
