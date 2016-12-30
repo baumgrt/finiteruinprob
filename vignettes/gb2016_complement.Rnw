@@ -1,6 +1,7 @@
 %\VignetteIndexEntry{Complement to Gatto, R. and Baumgartner, B. (2016)}
 \documentclass{article}
 
+\usepackage[noae]{Sweave}
 \usepackage[paper=a4paper]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{fourier}
